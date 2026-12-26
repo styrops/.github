@@ -1,29 +1,33 @@
 # Styrops
 
-**Let AI agents work with real systems, and decide yourself what they may do.**
+Styrops develops open source software for using AI agents in cyber-physical systems, such as production
+lines, buildings and energy systems, and in the IT systems they depend on.
 
-AI agents are good at using a shell. But an ordinary shell can do everything that your account can
-do, and one wrong command can stop a cluster or a machine that moves. We build open source tools
-where a person writes down the limits, and the agent cannot get around them.
+In a cyber-physical system, a command has effects in the real world. If an agent sets a conveyor belt to the
+wrong speed, the belt can break, and there is no undo. Language models make mistakes, and they can be
+misled by text they read. We therefore assume that the agent will sometimes be wrong, and put the
+limits outside of it.
 
-| Tool | What it is |
-|---|---|
-| **cellsh** | A Bash-compatible shell where all programs run in a closed cell. The only way out is the membrane, which sends what the rules allow and nothing else |
-| **nucleus** | A small AI agent that lives in a cell. It uses the programs there, and remembers what it learned |
-| **kubectl** | Looks at a Kubernetes cluster from a cell. It cannot change anything, and never sees the login |
+This is done in **cellsh**, a Bash-compatible shell. Every program in it is WebAssembly, from `ls` and
+`grep` to the editor and the AI agent itself. No ordinary Linux program runs there. A WebAssembly program can
+only do what cellsh offers it: it sees the files of its cell and nothing else of the computer, and it cannot
+open a network connection.
 
-A rule is something that people can read. This one lets a program set the speed of a conveyor belt,
-up to 80 percent:
+When a program wants to send a request, cellsh checks it against rules written by the person responsible for
+the equipment. For a conveyor belt they can look like this:
 
     allow PUT conveyor /speed
+      at most 10 per minute
       body
         percent number 0 to 80
 
-A request with 95 is stopped, however clever the script was that sent it.
+A request for 95 percent is not sent. All commands, file changes and requests are logged.
 
-## Where we are
+Two programs are made for cellsh so far. **nucleus** is an agent harness: the loop that lets a language
+model run commands, edit files and remember what it learned. It is also WebAssembly and runs inside the cell,
+so it has the same limits as every other program there, and its requests to the model go through the same
+rules. **kubectl** is a read-only client for Kubernetes.
 
-These are first versions, and research goes on. Nobody outside the project has reviewed how safe
-they are, so do not use them with equipment that can hurt somebody. The code is not public yet.
-
-Everything is written in Rust and has the MIT licence.
+The software is at an early stage and has not had an external security review. It should not be used with
+equipment that can injure people, and it does not replace certified safety systems. We plan to publish the
+code under the MIT licence.
