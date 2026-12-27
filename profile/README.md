@@ -53,7 +53,8 @@ cell. `cellsh up` shows what every cell may do, asks once, and starts all of the
 |------|------------|
 | [dists](https://github.com/styrops/dists) | everything below in one file, with examples. This is the place to start |
 | [cellsh](https://github.com/styrops/cellsh) | the shell, the cells, the rules and the networks |
-| [nucleus](https://github.com/styrops/nucleus) | an agent harness: the loop that lets a language model run commands, edit files, remember what it learned, and answer other agents. It runs inside the cell, with the same limits as every other program there, and its requests to the model go through the same rules |
+| [agent](https://github.com/styrops/agent) | an agent harness: the loop that lets a language model run commands, edit files, remember what it learned, and answer other agents. It runs inside the cell, with the same limits as every other program there, and its requests to the model go through the same rules |
+| [python](https://github.com/styrops/python) | Python with its standard library, so that agents can write programs that go on without them, such as a regulator |
 | [kubectl](https://github.com/styrops/kubectl) | a read-only client for Kubernetes, which never sees the login to the cluster |
 
 ## Status
