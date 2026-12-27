@@ -62,6 +62,3 @@ cell. `cellsh up` shows what every cell may do, asks once, and starts all of the
 The software is at an early stage and has not had an external security review. It should not be used with
 equipment that can injure people, and it does not replace certified safety systems. So far it runs on Linux,
 has to be built from source, and all cells of a network have to be on the same computer.
-
-We plan to publish the code under the MIT licence. Until then, the links above only work for those who have been
-invited.
