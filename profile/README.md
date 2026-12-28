@@ -60,5 +60,5 @@ cell. `cellsh up` shows what every cell may do, asks once, and starts all of the
 ## Status
 
 The software is at an early stage and has not had an external security review. It should not be used with
-equipment that can injure people, and it does not replace certified safety systems. So far it runs on Linux,
-has to be built from source, and all cells of a network have to be on the same computer.
+equipment that can injure people, and it does not replace certified safety systems. So far it runs on Linux
+and macOS, has to be built from source, and all cells of a network have to be on the same computer.
