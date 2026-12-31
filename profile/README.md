@@ -5,7 +5,10 @@ runs the machines, and keep it working.**
 
 StyrOps is developed in [COP-PILOT](https://cop-pilot.eu), a research project co-funded by the European Union.
 
-<img src="https://raw.githubusercontent.com/styrops/.github/main/profile/cell.png" alt="A cell with an agent, its programs, files and memory. People give it a goal. A request for a speed of 60 percent passes the membrane and reaches a conveyor belt. A request for 95 percent is stopped.">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/styrops/.github/main/profile/cell-dark.png">
+<img src="https://raw.githubusercontent.com/styrops/.github/main/profile/cell-light.png" alt="A cell with an agent, its programs, files and memory. People give it a goal. A request for a speed of 60 percent passes the membrane and reaches a conveyor belt. A request for 95 percent is stopped.">
+</picture>
 
 ## The idea
 
