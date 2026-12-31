@@ -8,6 +8,19 @@ wrong speed, the belt can break, and there is no undo. Language models make mist
 misled by text they read. We therefore assume that the agent will sometimes be wrong, and put the
 limits outside of it.
 
+## Videos
+
+Three short films show the software at work in a simulated mine.
+
+| Part 1 | Part 2 | Part 3 |
+|---|---|---|
+| [![A Mine That Looks After Itself](https://img.youtube.com/vi/cwo2zOmL_d4/mqdefault.jpg)](https://youtu.be/cwo2zOmL_d4) | [![Sensors That Connect Themselves](https://img.youtube.com/vi/WZ5nnHvkNyc/mqdefault.jpg)](https://youtu.be/WZ5nnHvkNyc) | [![Software On Site, With the Mine in Control](https://img.youtube.com/vi/8wdpFHdkFQw/mqdefault.jpg)](https://youtu.be/8wdpFHdkFQw) |
+| **[A Mine That Looks After Itself](https://youtu.be/cwo2zOmL_d4)** (2:48) | **[Sensors That Connect Themselves](https://youtu.be/WZ5nnHvkNyc)** (4:39) | **[Software On Site, With the Mine in Control](https://youtu.be/8wdpFHdkFQw)** (5:22) |
+| Why an agent that controls machines needs limits it cannot change, and how it can write a controller and leave it running inside them. | Agents connect the sensors of a conveyor belt to a platform they were not made for, and write a routine that finds a failing roller early. | A mine orders a supplier's software and runs it in cells. A faulty version is stopped, and the agent goes back to the one that worked. Only a person can approve a new one. |
+
+The films were made in [COP-PILOT](https://cop-pilot.eu), co-funded by the European Union (101189819). Views and
+opinions expressed are those of the author(s) only.
+
 ## Cells
 
 This is done in **cellsh**, a Bash-compatible shell. An agent works in a **cell**, which has its own files,
