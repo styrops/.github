@@ -82,7 +82,8 @@ goes in and out. StyrOps gives every agent a cell.
   computer. In there the agent can try things, fail and start over without harming anything outside.
 - **WebAssembly** is what makes the cell closed. It is a kind of program that was first made so that web browsers could
   run code from strangers. Such a program can do nothing but what it is handed. Every program in a cell is WebAssembly,
-  also the agent itself, and Bash and Python, which run the scripts that it writes.
+  also Python and the agent itself. The shell, which understands Bash, is a part of cellsh, and
+  can only start such programs.
 - **The membrane** is the only way out. Each request to a machine, a sensor or another cell is compared with the rules,
   down to the values in it. A speed of 60 percent goes through. 95 is stopped, and what no rule mentions is stopped too.
 - **Invariants** are what must never happen, such as a speed above 80 percent. A new rule that could break one is refused
@@ -94,6 +95,16 @@ goes in and out. StyrOps gives every agent a cell.
 - **Logins stay outside.** The membrane adds passwords and keys to a request on its way out. The agent never sees them.
 - **Everything can be followed afterwards.** Commands, changes of files and requests are written down where the agent
   cannot change them.
+
+### The layers
+
+All of this is one program, cellsh, which runs on an ordinary computer with Linux or macOS. A program in a cell never
+reaches the operating system. It can only call the functions that cellsh gives it, and ask the membrane to send something.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/styrops/.github/main/profile/stack-dark.png">
+<img src="https://raw.githubusercontent.com/styrops/.github/main/profile/stack-light.png" alt="The layers. At the top is the cell, with the agent, Python and other programs, and scripts, files and memory. Under it is the WebAssembly runtime, Wasmtime, and then the shell, the history and the network. Rules, passwords and the log are kept outside of the cell. All of these are in cellsh, which runs on Linux or macOS on a computer at the site. The membrane is the only way from cellsh to machines, other cells and the language model.">
+</picture>
 
 ## The parts
 
