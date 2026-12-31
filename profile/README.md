@@ -1,16 +1,48 @@
-# Styrops
+# StyrOps
 
-Styrops develops open source software for using AI agents in cyber-physical systems, such as production
-lines, buildings and energy systems, and in the IT systems they depend on.
+**A new way to program cyber-physical systems. People set the goals and the limits. AI agents write the software that
+runs the machines, and keep it working.**
 
-In a cyber-physical system, a command has effects in the real world. If an agent sets a conveyor belt to the
-wrong speed, the belt can break, and there is no undo. Language models make mistakes, and they can be
-misled by text they read. We therefore assume that the agent will sometimes be wrong, and put the
-limits outside of it.
+## The idea
 
-## Videos
+Factories, mines, buildings and energy systems are run by software, and most of that software is written by hand. Each
+new sensor, machine or supplier has its own names, units and interfaces, so connecting it is a project of its own. When
+something changes, somebody has to come back and program it again.
 
-Three short films show the software at work in a simulated mine.
+AI agents can now do much of that work. They can read how a sensor describes itself, write the program that connects
+it, test it, and mend it when it fails. That makes another way of programming possible:
+
+| | Today | With StyrOps |
+|---|---|---|
+| **People write** | every program and every connection | the goals and the limits |
+| **When something changes** | an engineer programs it again | the agent adapts the software, within the same limits |
+| **What keeps it safe** | everybody who wrote code got it right | the limits hold even when the agent is wrong |
+
+A **goal** is a prompt, in plain words:
+
+> Connect the thermometers of the conveyor belt to the platform, and warn when a roller is about to fail.
+
+A **limit** is a rule that is enforced, whatever the agent believes. This one lets the speed of the belt be set, but
+never above 80 percent:
+
+    allow PUT conveyor /speed
+      body
+        percent number 0 to 80
+
+**Our vision** is systems that connect, program and repair themselves, while people decide what they are for and what
+must never happen.
+
+## Why the limits come first
+
+In a cyber-physical system, a command has effects in the real world. If a conveyor belt is set to the wrong speed it can
+break, and there is no undo. Language models make mistakes, and can be misled by a text that they read. Asking an agent
+to be careful is not a limit.
+
+So we assume that the agent will sometimes be wrong, and put the limits outside of it, where it cannot change them.
+
+## See it work
+
+Three short films show StyrOps in a simulated mine.
 
 <table>
 <tr>
@@ -35,57 +67,44 @@ A mine orders a supplier's software and runs it in cells. A faulty version is st
 The films were made in [COP-PILOT](https://cop-pilot.eu), co-funded by the European Union (101189819). Views and
 opinions expressed are those of the author(s) only.
 
-## Cells
+## How it works
 
-This is done in **cellsh**, a Bash-compatible shell. An agent works in a **cell**, which has its own files,
-programs and memory. Every program in it is WebAssembly, from `ls` and `grep` to the editor and the AI agent
-itself. No ordinary Linux program runs there. A program sees the files of its cell and nothing else of the
-computer, and it cannot open a network connection.
+Nature solved a similar problem with the cell: a closed space where much can happen, and a membrane that decides what
+goes in and out. StyrOps gives every agent a cell.
 
-When a program wants to send a request, cellsh checks it against rules written by the person responsible for
-the equipment. For a conveyor belt they can look like this:
-
-    allow PUT conveyor /speed
-      at most 10 per minute
-      body
-        percent number 0 to 80
-
-A request for 95 percent is not sent. All commands, file changes and requests are logged. Passwords and keys
-are kept outside of the cell, and cellsh adds them to a request on its way out.
-
-## Networks of cells
-
-Each machine, sensor or agent can have a cell of its own. Cells ask each other for things over encrypted
-connections, and only for what the rules on both sides allow.
-
-An agent does not have to be there all the time. It can write a script and leave it running as a service, which
-then goes on without a language model.
-
-Several agents can also share the work. In one of our examples, three agents look after a simulated hall:
-
-| Agent     | Its part                                            | What its rules let it reach |
-|-----------|-----------------------------------------------------|-----------------------------|
-| `lead`    | talks with the person, and asks the other two       | only the other two agents   |
-| `climate` | looks after the temperature                         | the sensor and the heat pump |
-| `energy`  | knows what electricity costs                        | the price and the state of the pump, only to read |
-
-Whatever the agents say to each other, only `climate` can set the heat pump, and only from 15 to 23 degrees.
-
-A whole network is described in one file, `cells.yaml`, with the files, rules, services and prompts of each
-cell. `cellsh up` shows what every cell may do, asks once, and starts all of them.
+- **The cell** is where an agent lives and works. It has its own files, programs and memory, and sees nothing else of the
+  computer. In there the agent can try things, fail and start over without harming anything outside.
+- **WebAssembly** is what makes the cell closed. It is a kind of program that was first made so that web browsers could
+  run code from strangers. Such a program can do nothing but what it is handed. Every program in a cell is WebAssembly,
+  also the agent itself and all that it writes.
+- **The membrane** is the only way out. Each request to a machine, a sensor or another cell is compared with the rules,
+  down to the values in it. A speed of 60 percent goes through. 95 is stopped, and what no rule mentions is stopped too.
+- **Invariants** are what must never happen, such as a speed above 80 percent. A new rule that could break one is refused
+  before it is used, with an example of a request that would have done it.
+- **The agent** gets a goal, and writes, tests and starts programs in its cell. A program can then go on by itself, such as
+  a regulator or a routine that watches a machine. It needs no language model to run, and has the same limits.
+- **Networks of cells** let agents share the work. Each machine or sensor can have a cell and an agent of its own. They ask
+  each other for help over encrypted connections, and no agent can lend another its rights.
+- **Logins stay outside.** The membrane adds passwords and keys to a request on its way out. The agent never sees them.
+- **Everything can be followed afterwards.** Commands, changes of files and requests are written down where the agent
+  cannot change them.
 
 ## The parts
 
 | Part | What it is |
 |------|------------|
-| [dists](https://github.com/styrops/dists) | everything below in one file, with examples. This is the place to start |
-| [cellsh](https://github.com/styrops/cellsh) | the shell, the cells, the rules and the networks |
-| [agent](https://github.com/styrops/agent) | an agent harness: the loop that lets a language model run commands, edit files, remember what it learned, and answer other agents. It runs inside the cell, with the same limits as every other program there, and its requests to the model go through the same rules |
-| [python](https://github.com/styrops/python) | Python with its standard library, so that agents can write programs that go on without them, such as a regulator |
-| [kubectl](https://github.com/styrops/kubectl) | a read-only client for Kubernetes, which never sees the login to the cluster |
+| [dists](https://github.com/styrops/dists) | **Start here.** The four parts below in one program, with examples and tutorials |
+| [cellsh](https://github.com/styrops/cellsh) | The cells, the membrane, the rules and the networks. To an agent or a person in a cell, it looks like an ordinary command line, the same as Bash |
+| [agent](https://github.com/styrops/agent) | The AI agent that works in a cell, with a language model that you choose |
+| [python](https://github.com/styrops/python) | Python for the cells, so that agents can write programs such as a regulator |
+| [kubectl](https://github.com/styrops/kubectl) | Lets an agent look at a Kubernetes cluster, without changing anything or seeing the login |
+| [colonies-exectutor](https://github.com/styrops/colonies-exectutor) | Sets up cells at a site when somebody orders them through [ColonyOS](https://github.com/colonyos/colonies). The site decides what they may do |
 
 ## Status
 
-The software is at an early stage and has not had an external security review. It should not be used with
-equipment that can injure people, and it does not replace certified safety systems. So far it runs on Linux
-and macOS, has to be built from source, and all cells of a network have to be on the same computer.
+This is research, at an early stage. It runs on Linux and macOS, has to be built from source, and all cells of a network
+have to be on the same computer.
+
+Nobody outside of the project has reviewed how safe it is. **Do not use it with equipment that can injure people.** It
+does not replace certified safety systems. A rule is about what is sent to a machine, not about what the machine then
+does.
