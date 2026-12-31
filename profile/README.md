@@ -3,6 +3,10 @@
 **A new way to program cyber-physical systems. People set the goals and the limits. AI agents write the software that
 runs the machines, and keep it working.**
 
+StyrOps is developed in [COP-PILOT](https://cop-pilot.eu), a research project co-funded by the European Union.
+
+<img src="https://raw.githubusercontent.com/styrops/.github/main/profile/cell.png" alt="A cell with an agent, its programs, files and memory. People give it a goal. A request for a speed of 60 percent passes the membrane and reaches a conveyor belt. A request for 95 percent is stopped.">
+
 ## The idea
 
 Factories, mines, buildings and energy systems are run by software, and most of that software is written by hand. Each
@@ -64,8 +68,7 @@ A mine orders a supplier's software and runs it in cells. A faulty version is st
 </tr>
 </table>
 
-The films were made in [COP-PILOT](https://cop-pilot.eu), co-funded by the European Union (101189819). Views and
-opinions expressed are those of the author(s) only.
+The mine, its sensors and their data are simulated.
 
 ## How it works
 
@@ -108,3 +111,8 @@ have to be on the same computer.
 Nobody outside of the project has reviewed how safe it is. **Do not use it with equipment that can injure people.** It
 does not replace certified safety systems. A rule is about what is sent to a machine, not about what the machine then
 does.
+
+## Funding
+
+StyrOps is developed in [COP-PILOT](https://cop-pilot.eu), which is co-funded by the European Union (101189819). Views and
+opinions expressed are those of the author(s) only.
