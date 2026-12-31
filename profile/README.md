@@ -12,11 +12,25 @@ limits outside of it.
 
 Three short films show the software at work in a simulated mine.
 
-| Part 1 | Part 2 | Part 3 |
-|---|---|---|
-| [![A Mine That Looks After Itself](https://img.youtube.com/vi/cwo2zOmL_d4/mqdefault.jpg)](https://youtu.be/cwo2zOmL_d4) | [![Sensors That Connect Themselves](https://img.youtube.com/vi/WZ5nnHvkNyc/mqdefault.jpg)](https://youtu.be/WZ5nnHvkNyc) | [![Software On Site, With the Mine in Control](https://img.youtube.com/vi/8wdpFHdkFQw/mqdefault.jpg)](https://youtu.be/8wdpFHdkFQw) |
-| **[A Mine That Looks After Itself](https://youtu.be/cwo2zOmL_d4)** (2:48) | **[Sensors That Connect Themselves](https://youtu.be/WZ5nnHvkNyc)** (4:39) | **[Software On Site, With the Mine in Control](https://youtu.be/8wdpFHdkFQw)** (5:22) |
-| Why an agent that controls machines needs limits it cannot change, and how it can write a controller and leave it running inside them. | Agents connect the sensors of a conveyor belt to a platform they were not made for, and write a routine that finds a failing roller early. | A mine orders a supplier's software and runs it in cells. A faulty version is stopped, and the agent goes back to the one that worked. Only a person can approve a new one. |
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://youtu.be/cwo2zOmL_d4"><img src="https://img.youtube.com/vi/cwo2zOmL_d4/mqdefault.jpg" width="270" alt="A Mine That Looks After Itself"></a><br>
+<b>Part 1: <a href="https://youtu.be/cwo2zOmL_d4">A Mine That Looks After Itself</a></b> (2:48)<br>
+Why an agent that controls machines needs limits it cannot change, and how it can write a controller and leave it running inside them.
+</td>
+<td width="33%" valign="top">
+<a href="https://youtu.be/WZ5nnHvkNyc"><img src="https://img.youtube.com/vi/WZ5nnHvkNyc/mqdefault.jpg" width="270" alt="Sensors That Connect Themselves"></a><br>
+<b>Part 2: <a href="https://youtu.be/WZ5nnHvkNyc">Sensors That Connect Themselves</a></b> (4:39)<br>
+Agents connect the sensors of a conveyor belt to a platform they were not made for, and write a routine that finds a failing roller early.
+</td>
+<td width="33%" valign="top">
+<a href="https://youtu.be/8wdpFHdkFQw"><img src="https://img.youtube.com/vi/8wdpFHdkFQw/mqdefault.jpg" width="270" alt="Software On Site, With the Mine in Control"></a><br>
+<b>Part 3: <a href="https://youtu.be/8wdpFHdkFQw">Software On Site, With the Mine in Control</a></b> (5:22)<br>
+A mine orders a supplier's software and runs it in cells. A faulty version is stopped, and the agent goes back to the one that worked. Only a person can approve a new one.
+</td>
+</tr>
+</table>
 
 The films were made in [COP-PILOT](https://cop-pilot.eu), co-funded by the European Union (101189819). Views and
 opinions expressed are those of the author(s) only.
