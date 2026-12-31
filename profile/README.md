@@ -79,7 +79,7 @@ goes in and out. StyrOps gives every agent a cell.
   computer. In there the agent can try things, fail and start over without harming anything outside.
 - **WebAssembly** is what makes the cell closed. It is a kind of program that was first made so that web browsers could
   run code from strangers. Such a program can do nothing but what it is handed. Every program in a cell is WebAssembly,
-  also the agent itself and all that it writes.
+  also the agent itself, and Bash and Python, which run the scripts that it writes.
 - **The membrane** is the only way out. Each request to a machine, a sensor or another cell is compared with the rules,
   down to the values in it. A speed of 60 percent goes through. 95 is stopped, and what no rule mentions is stopped too.
 - **Invariants** are what must never happen, such as a speed above 80 percent. A new rule that could break one is refused
